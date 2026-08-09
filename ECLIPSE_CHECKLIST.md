@@ -13,20 +13,10 @@ Sun is only ~10–12° up at totality — and totality is short. 86 seconds is n
 - Marine layer is the main risk and thickens at dusk — have a fallback site.
 - C4 at 21:20:28 should land just before sunset — **confirm sunset time at the site**. If the sun sets first, set `c4` to sunset instead.
 
-## 1. Sunday 9 Aug — lead-time items
-- [ ] **Do you have a solar filter that fits the Tamron's front thread?** If not, order express today or build a Baader film cell. No filter, no shoot — 400 mm of unfiltered sun destroys sensor and eye in seconds.
-- [ ] **Charge the powerbank** and every LP-E8. Get a spare LP-E8.
-- [ ] Confirm the powerbank actually runs the SkyGuider (5 V USB) — test it for an hour. It removes the mount from your list of things that can die, which matters over a ~3 hour session.
-- [ ] If you have a USB→LP-E8 dummy-battery coupler, the powerbank can run the camera too. If not, the 600D is on LP-E8s and LiveView will eat them — hence the spare.
-- [ ] Confirm nothing blocks the WNW horizon at ~11° / WNW from the site (PeakFinder or a visit).
-- [ ] Fallback site 50+ km inland, in case of marine layer.
-
 ## 2. Monday 10 Aug — configure and bench-test
 - [ ] **Set the camera clock against GPS, to the second.** Camera zone = CEST = the zone your contact times are in. Highest-consequence step in this document.
-- [ ] **Branch inversion — now fixed in the script, but understand it.** As released, the wall-clock times sat under `TestBeepNoShutter == 1`, where `get_cur_secs()` subtracts the start time and reads them as an *offset* ("19:31:28" = 19½ hours from now); the short test offsets sat under `else`, where they read as wall-clock times just after midnight, so every phase guard skipped and **no images were taken at all**. The branches are swapped correctly now and your real times are in `else`. Don't swap them back.
 - [ ] Copy the script to `ML/SCRIPTS/` on the card **as `eclipse.lua`**. The short name is deliberate — ML struggles with long filenames (see the comment in `log_start()`) — so don't rename it back to `eclipse_magic.lua`.
 - [ ] §8 config is already applied except `PartialShutterSpeed` — that one comes out of Tuesday's rehearsal.
-- [ ] Buy a fast SD card if needed → install ML on it, make it bootable, enable Lua. **ML intervalometer OFF.**
 - [ ] Dry run with `TestBeepNoShutter = 1` and test times (C1 +1 min, C2 +4, C3 +6:20, C4 +9). Learn the beeps, confirm `eclipse.log` lands in the card root.
 - [ ] **Buffer test for real:** flag at `0`, lens capped, run the totality section on the card you'll shoot. The 600D buffers ~6 RAW then drops to write speed (~0.5–1 fps; the slot is not UHS-I). Count the frames you actually get.
 
@@ -95,16 +85,18 @@ All of the following are **already set in the script**. Two shipped values were 
 |---|---|---|---|
 | `c1`–`c4` | 98–115 | test offsets | ✅ real times, in the `else` branch |
 | `Aperture` | 125 | `5` | ✅ **`8`** |
-| `PartialExposureCount` | 181 | `2` | ✅ `18` (~1 event per 3 min over 55 min) |
-| `PartialBktCount` | 185 | `1` | ✅ `2` (5 frames per event, ~90 per side) |
-| `C23BurstCount` | 217 | `14` | ✅ `8` (buffer is ~6) |
-| `C23BurstShutterSpeed` | 225 | `1/8000` | ✅ **`1/4000`** |
-| `RingBurstCount` | 241 | `8` | ✅ `5` |
-| `TotalityMaxISO` | 256 | `800` | ✅ `1600` |
-| `TotalityMinShutterSpeed` | 258 | `1/8000` | ✅ **`1/4000`** |
-| `TotalityMaxShutterSpeed` | 259 | `1/4` | ✅ `1` |
-| `DoMaxExposures` | 277 | `1` | ✅ **`0`** — see below |
+| `PartialExposureCount` | 184 | `2` | ✅ `55` — one event per minute (60 s pre, 56 s post) |
+| `PartialBktCount` | 188 | `1` | ✅ `2` (5 frames per event, 275 per side) |
+| `C23BurstCount` | 220 | `14` | ✅ `8` (buffer is ~6) |
+| `C23BurstShutterSpeed` | 228 | `1/8000` | ✅ **`1/4000`** |
+| `RingBurstCount` | 244 | `8` | ✅ `5` |
+| `TotalityMaxISO` | 259 | `800` | ✅ `1600` |
+| `TotalityMinShutterSpeed` | 261 | `1/8000` | ✅ **`1/4000`** |
+| `TotalityMaxShutterSpeed` | 262 | `1/4` | ✅ `1` |
+| `DoMaxExposures` | 280 | `1` | ✅ **`0`** — see below |
 | `PartialShutterSpeed` | 182 | `1/2000` | ⚠️ **still to do — measure at Tuesday's rehearsal (§3), and it must be ≥ 1/1000** |
+
+**Frame budget at one event per minute.** 275 frames per partial phase plus ~90 across totality is roughly **640 CR2 files, ~16 GB**. Two consequences: use a **32 GB card** (16 GB leaves no margin), and 640 shots is past what one LP-E8 reliably delivers with LiveView running for two hours — so either run the camera off the powerbank via a dummy coupler, or plan a battery swap during the partial phase. The script survives a swap: events are keyed to absolute clock times, so re-running it picks up wherever the clock is.
 
 ⚠️ **The one value that can still bite you.** `PartialBktCount = 2` means the fastest bracket is `PartialShutterSpeed / 4`. The 600D stops at 1/4000, so any value faster than **1/1000** clips silently — you'd get two identical frames instead of a bracket, on all ~180 partial-phase exposures. The placeholder 1/2000 clips today. Your measured value will almost certainly be slower than 1/1000 (the low sun pushes it that way), but check it against this before you shoot.
 

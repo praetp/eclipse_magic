@@ -182,7 +182,8 @@ PartialISO = 100
 PartialShutterSpeed = (1/2000)
 PartialMarginTime = 15			-- Number of seconds after C1 or C3 and before C2 or C4 to start exposures
 PartialExposureCount = 55		-- Number of partial phase exposures before and after totality
-								-- C1->C2 is 55 min, so 18 is roughly one event every 3 minutes.
+								-- C1->C2 is 55 min, so 55 is one event per minute (60s pre, 56s post).
+								-- At 5 frames per event that is 275 per side: ~640 frames / ~16GB total.
 PartialDoBkt = 1				-- Do you want to do exposure bracketing?  1 - yes, 0 - no
 PartialBktStep = 1				-- Number of f-stops in each step.  Can 0.333333, 1, 2, etc
 PartialBktCount = 2				-- How many brackets on each side of the neutral exposure?
