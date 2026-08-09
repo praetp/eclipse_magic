@@ -1,6 +1,6 @@
 # Eclipse Magic — Field Checklist
 
-**12 Aug 2026, Bar El Rayo Verde** · EOS 600D + Tamron @ 400 mm, **f/8** · iOptron SkyGuider Pro + powerbank · ML + `eclipse.lua` 1.7.0
+**12 Aug 2026, Bar El Rayo Verde** · EOS 600D + Tamron @ 400 mm, **f/8** · iOptron SkyGuider Pro + powerbank · ML + `eclipse.lua` 1.7.0, built to `ecl_prod.lua`
 
 **C1 19:31:28 · C2 20:26:59 · C3 20:28:25 · C4 21:20:28** (CEST). Totality **86 seconds**.
 
@@ -15,10 +15,11 @@ Sun is only ~10–12° up at totality — and totality is short. 86 seconds is n
 
 ## 2. Monday 10 Aug — configure and bench-test
 - [ ] **Set the camera clock against GPS, to the second.** Camera zone = CEST = the zone your contact times are in. Highest-consequence step in this document.
-- [ ] Copy the script to `ML/SCRIPTS/` on the card **as `eclipse.lua`**. The short name is deliberate — ML struggles with long filenames (see the comment in `log_start()`) — so don't rename it back to `eclipse_magic.lua`.
-- [ ] §8 config is already applied except `PartialShutterSpeed` — that one comes out of Tuesday's rehearsal.
-- [ ] Dry run with `TestBeepNoShutter = 1` and test times (C1 +1 min, C2 +4, C3 +6:20, C4 +9). Learn the beeps, confirm `eclipse.log` lands in the card root.
-- [ ] **Buffer test for real:** flag at `0`, lens capped, run the totality section on the card you'll shoot. The 600D buffers ~6 RAW then drops to write speed (~0.5–1 fps; the slot is not UHS-I). Count the frames you actually get.
+- [ ] Run `./build.sh`, then copy **both** outputs to `ML/SCRIPTS/` on the card:
+      `ecl_test.lua` (beeps, no shutter) and `ecl_prod.lua` (real exposures). Don't hand-edit the flag on the card — the filename is your guarantee of which mode you're in, and only the build script keeps that true. Names stay 8.3; ML struggles with long filenames.
+- [ ] §8 config is already applied except `PartialShutterSpeed` — that one comes out of Tuesday's rehearsal. **Edit `eclipse.lua` and re-run `./build.sh`**, never the copies on the card.
+- [ ] Dry run: launch **`ecl_test.lua`**. C1 lands 1 min after you start, then C2 +4, C3 +6:20, C4 +9. Learn the beeps, confirm `eclipse.log` lands in the card root.
+- [ ] **Buffer test for real:** launch `ecl_prod.lua` with the lens capped and let the totality section run. The 600D buffers ~6 RAW then drops to write speed (~0.5–1 fps; the slot is not UHS-I). Count the frames you actually get.
 
 ## 3. Tuesday 11 Aug — rehearsal at 20:25
 Same clock time = same sun altitude, air mass and haze.
@@ -50,8 +51,8 @@ Same clock time = same sun altitude, air mass and haze.
 
 ## 6. T-20 min — launch
 - [ ] Filter on, sun centred.
-- [ ] ML menu → Scripts → **`eclipse.lua`** → Run. It runs a 10 s calibration — don't launch inside the last minute before C1.
-- [ ] Console must read `TestBeepNoShutter: 0` and **C1 19:31:28 / C2 20:26:59 / C3 20:28:25 / C4 21:20:28**. Check all four to the second. If you see `00:01:00`, stop — you are in the test-offset branch and it will shoot nothing.
+- [ ] ML menu → Scripts → **`ecl_prod.lua`** → Run. Read the filename before you press it — `ecl_test.lua` will beep its way through the entire eclipse and never open the shutter. It runs a 10 s calibration, so don't launch inside the last minute before C1.
+- [ ] **Confirm it is waiting, not finished.** With `LogToFile = 1` the C1–C4 lines go into `eclipse.log` rather than the screen, so you won't see the times — but you will see the banner, the calibration, then `Done!` and a quiet console. That quiet is correct. If instead it reaches `Press any button to exit the script` within a few seconds, **stop**: every phase decided it was already past, which means the contact times are wrong for right now.
 - [ ] Hands off. Eclipse glasses on.
 
 ## 7. During — the beep card
