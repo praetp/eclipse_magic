@@ -176,10 +176,16 @@ ShutterShockDelayMS = 300		-- Value is in milliseconds!
 -- Partial phase settings.
 --
 PartialISO = 100
--- MEASURE THIS AT THE REHEARSAL.  Constraint: with PartialBktCount = 2 the fastest
--- bracket is this value / 4, and the 600D stops at 1/4000, so anything faster than
--- 1/1000 here silently clips.  1/2000 (below) would clip -- do not shoot it as-is.
-PartialShutterSpeed = (1/2000)
+-- MEASURE THIS AT THE REHEARSAL.  Hard constraint: with PartialBktCount = 2 the
+-- fastest bracket is this value / 4, and the 600D stops at 1/4000, so anything
+-- faster than 1/1000 asks the camera for a shutter speed it does not have.
+--
+-- The stock 1/2000 did exactly that: its fifth bracket is 1/8000.  This is the only
+-- out-of-range value in the script; everything else stays within 1/4000..30s.
+--
+-- 1/500 below is a legal placeholder, not a measurement.  Brackets run
+-- 1/125 .. 1/2000, all reachable.  Replace with the measured value.
+PartialShutterSpeed = (1/500)
 PartialMarginTime = 15			-- Number of seconds after C1 or C3 and before C2 or C4 to start exposures
 PartialExposureCount = 55		-- Number of partial phase exposures before and after totality
 								-- C1->C2 is 55 min, so 55 is one event per minute (60s pre, 56s post).

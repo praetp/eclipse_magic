@@ -37,12 +37,13 @@ Same clock time = same sun altitude, air mass and haze.
 - [ ] Commit to this site or move **now**.
 - [ ] Tripod solid, legs wide, centre column down, weight on the hook.
 - [ ] SkyGuider levelled, polar aligned, dial **N 1×** — confirm it is actually tracking.
-- [ ] Powerbank connected, sitting on the ground or strapped to a tripod leg — **never on the moving part of the mount**. Route the cable with a service loop so nothing tugs as the RA axis rotates through totality, and tape it to a leg.
+- [ ] Powerbank connected **to the SkyGuider only** — see §8. It sits on the ground or strapped to a tripod leg, **never on the moving part of the mount**. Route the cable with a service loop so nothing tugs as the RA axis rotates through totality, and tape it to a leg.
 - [ ] Lens by its collar, counterweight on, RA balanced, leg clearance rechecked.
 - [ ] **Filter on before pointing anywhere near the sun.** Secure, but still removable in one motion.
 - [ ] Body: **M mode** (script refuses otherwise) · RAW only · MF on lens and body · IS **off** · Auto ISO **off** · **Highlight Tone Priority off** (C.Fn II-3 — it locks ISO ≥200 and silently breaks `PartialISO = 100`) · long-exposure NR **off** (it doubles every exposure) · high-ISO NR and ALO off · WB **Daylight / 5500K manual** · image review **off** · auto power-off disabled in body *and* ML · auto rotate off.
 - [ ] **Re-verify the clock against GPS.**
-- [ ] Fresh LP-E8 in; spare battery and card in a pocket, not the bag.
+- [ ] Fresh LP-E8 in; **every** spare LP-E8 and a spare card in a pocket, not the bag.
+- [ ] **LiveView off** once focus is set and taped. It is the single biggest drain on the 600D, and the script needs it for nothing.
 
 ## 5. T-60 min — focus
 - [ ] LiveView, **10×**, on the **limb or a sunspot** — never the disk centre. Focus manually, rocking through best focus.
@@ -98,7 +99,13 @@ All of the following are **already set in the script**. Two shipped values were 
 | `DoMaxExposures` | 280 | `1` | ✅ **`0`** — see below |
 | `PartialShutterSpeed` | 182 | `1/2000` | ⚠️ **still to do — measure at Tuesday's rehearsal (§3), and it must be ≥ 1/1000** |
 
-**Frame budget at one event per minute.** 275 frames per partial phase plus ~90 across totality is roughly **640 CR2 files, ~16 GB**. Two consequences: use a **32 GB card** (16 GB leaves no margin), and 640 shots is past what one LP-E8 reliably delivers with LiveView running for two hours — so either run the camera off the powerbank via a dummy coupler, or plan a battery swap during the partial phase. The script survives a swap: events are keyed to absolute clock times, so re-running it picks up wherever the clock is.
+**Frame budget.** 275 frames per partial phase plus ~90 across totality is ~**640 CR2 files, ~16 GB** — nothing on a 128 GB card.
+
+**Power: run the camera on batteries, not the powerbank.** Powering the 600D through a USB dummy coupler hung the camera on the first frame; on the internal battery the same script shoots fine. The mechanism fits: firing the shutter draws a current spike, and a 5 V bank stepping up to 7.4 V through a thin cable sags under it. **Don't rely on it for the camera three days out.** The powerbank is still the right thing for the SkyGuider — a light, steady load it handles easily, and the mount is what benefits most from long runtime.
+
+That puts 640 frames on LP-E8s. Turn **LiveView off** once focus is taped and a healthy LP-E8 gets you into the high hundreds; carry **two spares** and plan a swap **during a partial phase, never near C2 or C3**. At 60 s intervals a swap costs one or two events out of 55, which the animation will not notice. The script survives it: events are keyed to absolute clock times, so re-running picks up wherever the clock is.
+
+If you want to rescue the coupler for a future eclipse, the usual culprits are a bank that can't hold 2.4 A+ on that port, a thin USB cable, or a plain 5 V step-up rather than a PD coupler negotiating 9 V. Test it by firing twenty bracketed frames, not one.
 
 ⚠️ **The one value that can still bite you.** `PartialBktCount = 2` means the fastest bracket is `PartialShutterSpeed / 4`. The 600D stops at 1/4000, so any value faster than **1/1000** clips silently — you'd get two identical frames instead of a bracket, on all ~180 partial-phase exposures. The placeholder 1/2000 clips today. Your measured value will almost certainly be slower than 1/1000 (the low sun pushes it that way), but check it against this before you shoot.
 
