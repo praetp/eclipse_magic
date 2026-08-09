@@ -101,11 +101,25 @@ All of the following are **already set in the script**. Two shipped values were 
 
 **Frame budget.** 275 frames per partial phase plus ~90 across totality is ~**640 CR2 files, ~16 GB** — nothing on a 128 GB card.
 
-**Power: run the camera on batteries, not the powerbank.** Powering the 600D through a USB dummy coupler hung the camera on the first frame; on the internal battery the same script shoots fine. The mechanism fits: firing the shutter draws a current spike, and a 5 V bank stepping up to 7.4 V through a thin cable sags under it. **Don't rely on it for the camera three days out.** The powerbank is still the right thing for the SkyGuider — a light, steady load it handles easily, and the mount is what benefits most from long runtime.
+**Power: run the camera on batteries, not the powerbank.** Powering the 600D through a USB dummy coupler hangs it on the first frame — with LiveView on as well as off, so it is a current-delivery limit, not the bank dropping to standby. On the internal battery the same script shoots fine. The powerbank stays on the SkyGuider, a light steady load it handles easily.
 
-That puts 640 frames on LP-E8s. Turn **LiveView off** once focus is taped and a healthy LP-E8 gets you into the high hundreds; carry **two spares** and plan a swap **during a partial phase, never near C2 or C3**. At 60 s intervals a swap costs one or two events out of 55, which the animation will not notice. The script survives it: events are keyed to absolute clock times, so re-running picks up wherever the clock is.
+**Battery plan — swap before totality, not after.** 640 frames is beyond one LP-E8, and the split is not free to choose:
 
-If you want to rescue the coupler for a future eclipse, the usual culprits are a bank that can't hold 2.4 A+ on that port, a thin USB cable, or a plain 5 V step-up rather than a PD coupler negotiating 9 V. Test it by firing twenty bracketed frames, not one.
+| Swap at | Battery 1 | Battery 2 must cover |
+|---|---|---|
+| 20:00 | 145 | 495 ✗ |
+| 20:10 | 195 | 445 ✗ |
+| **20:15** | **220** | **420** ✓ |
+| 20:20 | 245 | 395 ✓ |
+
+- [ ] **Swap at ~20:15**, twelve minutes before the filter warning. You enter totality on a fresh battery, which is the only part that matters — and it costs one partial event out of 55.
+- [ ] **LiveView off** once focus is taped. It roughly halves the 600D's shot count and there is no margin to spend.
+- [ ] A **third LP-E8** removes the tightness entirely — swap again after C3 and the post-partials are covered too. Worth buying today if you can.
+- [ ] If battery 2 fades late in the post-partial run, let it. That is the right place to lose frames; you already have totality.
+
+Never swap near C2 or C3. The script survives a swap anywhere — events are keyed to absolute clock times, so re-running picks up wherever the clock is — but your hands near the rig at C2−38 s is the risk, not the script.
+
+If you want to rescue the coupler for a future eclipse, the usual culprits are a bank that can't hold 2.4 A+ on that port, a thin USB cable, or a plain 5 V step-up rather than a PD coupler negotiating 9 V. Test it against the totality ladder — 38 s of continuous firing — not a single frame.
 
 ⚠️ **The one value that can still bite you.** `PartialBktCount = 2` means the fastest bracket is `PartialShutterSpeed / 4`. The 600D stops at 1/4000, so any value faster than **1/1000** clips silently — you'd get two identical frames instead of a bracket, on all ~180 partial-phase exposures. The placeholder 1/2000 clips today. Your measured value will almost certainly be slower than 1/1000 (the low sun pushes it that way), but check it against this before you shoot.
 
