@@ -25,22 +25,37 @@ mkdir -p "$OUT"
 build () {
 	dest="$1"
 	flag="$2"
+	title="$3"
 
-	# Anchored at the start of the line so the trailing CR of the file's CRLF
-	# endings is left alone -- the camera reads this copy verbatim.
-	sed "s/^TestBeepNoShutter = [01]/TestBeepNoShutter = $flag/" "$SRC" > "$dest"
+	# Both substitutions are anchored at the start of the line so the trailing CR
+	# of the file's CRLF endings survives -- the camera reads this copy verbatim.
+	#
+	# Line 1 is where Magic Lantern gets the name it shows in the Scripts menu.
+	# The script registers no menu of its own, so if both builds keep the stock
+	# "-- Eclipse Magic" then ML warns about a duplicate script and, worse, offers
+	# two identical-looking entries to choose between.
+	sed -e "s/^TestBeepNoShutter = [01]/TestBeepNoShutter = $flag/" \
+	    -e "1s/^-- Eclipse Magic/-- $title/" \
+	    "$SRC" > "$dest"
 
-	# A silent no-op here would ship a "test" build that fires the shutter for
-	# real, so confirm the value actually landed rather than trusting sed.
+	# sed does nothing silently when a pattern stops matching.  Shipping a "test"
+	# build that fires the shutter for real is the failure that matters, so check
+	# rather than trust.
 	if ! grep -q "^TestBeepNoShutter = $flag" "$dest"; then
 		echo "build.sh: FAILED -- $dest has no 'TestBeepNoShutter = $flag'" >&2
 		echo "build.sh: has the variable been renamed in $SRC?" >&2
 		exit 1
 	fi
 
-	printf '  %-20s TestBeepNoShutter = %s\n' "$dest" "$flag"
+	if ! grep -qF -- "-- $title" "$dest"; then
+		echo "build.sh: FAILED -- $dest was not retitled to '$title'" >&2
+		echo "build.sh: is line 1 of $SRC still '-- Eclipse Magic'?" >&2
+		exit 1
+	fi
+
+	printf '  %-20s %-30s TestBeepNoShutter = %s\n' "$dest" "$title" "$flag"
 }
 
 echo "building from $SRC:"
-build "$OUT/ecl_test.lua" 1
-build "$OUT/ecl_prod.lua" 0
+build "$OUT/ecl_test.lua" 1 "Eclipse TEST (no shutter)"
+build "$OUT/ecl_prod.lua" 0 "Eclipse LIVE (real)"

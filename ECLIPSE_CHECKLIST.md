@@ -17,6 +17,7 @@ Sun is only ~10–12° up at totality — and totality is short. 86 seconds is n
 - [ ] **Set the camera clock against GPS, to the second.** Camera zone = CEST = the zone your contact times are in. Highest-consequence step in this document.
 - [ ] Run `./build.sh`, then copy **both** outputs to `ML/SCRIPTS/` on the card:
       `ecl_test.lua` (beeps, no shutter) and `ecl_prod.lua` (real exposures). Don't hand-edit the flag on the card — the filename is your guarantee of which mode you're in, and only the build script keeps that true. Names stay 8.3; ML struggles with long filenames.
+- [ ] **Delete any older copy from the card** (`eclipse.lua`, `eclipse_magic.lua`). ML takes each script's menu name from its first comment line, so leftovers all called *Eclipse Magic* collide and you get a duplicate-script warning plus indistinguishable menu entries. The builds identify themselves: **Eclipse TEST (no shutter)** and **Eclipse LIVE (real)**.
 - [ ] §8 config is already applied except `PartialShutterSpeed` — that one comes out of Tuesday's rehearsal. **Edit `eclipse.lua` and re-run `./build.sh`**, never the copies on the card.
 - [ ] Dry run: launch **`ecl_test.lua`**. C1 lands 1 min after you start, then C2 +4, C3 +6:20, C4 +9. Learn the beeps, confirm `eclipse.log` lands in the card root.
 - [ ] **Buffer test for real:** launch `ecl_prod.lua` with the lens capped and let the totality section run. The 600D buffers ~6 RAW then drops to write speed (~0.5–1 fps; the slot is not UHS-I). Count the frames you actually get.
@@ -51,7 +52,7 @@ Same clock time = same sun altitude, air mass and haze.
 
 ## 6. T-20 min — launch
 - [ ] Filter on, sun centred.
-- [ ] ML menu → Scripts → **`ecl_prod.lua`** → Run. Read the filename before you press it — `ecl_test.lua` will beep its way through the entire eclipse and never open the shutter. It runs a 10 s calibration, so don't launch inside the last minute before C1.
+- [ ] ML menu → Scripts → **Eclipse LIVE (real)** → Run. Read the name before you press it — *Eclipse TEST* will beep its way through the entire eclipse and never open the shutter. It runs a 10 s calibration, so don't launch inside the last minute before C1.
 - [ ] **Confirm it is waiting, not finished.** With `LogToFile = 1` the C1–C4 lines go into `eclipse.log` rather than the screen, so you won't see the times — but you will see the banner, the calibration, then `Done!` and a quiet console. That quiet is correct. If instead it reaches `Press any button to exit the script` within a few seconds, **stop**: every phase decided it was already past, which means the contact times are wrong for right now.
 - [ ] Hands off. Eclipse glasses on.
 
