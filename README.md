@@ -26,6 +26,10 @@ Read through the comments at the top of the script, and modify the contact point
 your location, and the exposure settings to suit your camera.  Copy the script to
 the ML/SCRIPTS directory on your camera's media, and run it from the menu.
 
+The script fires the shutter, but it cannot set your camera clock, focus the lens, or
+move the solar filter.  See [ECLIPSE_CHECKLIST.md](ECLIPSE_CHECKLIST.md) for the manual
+actions that go around it, written for the 12 August 2026 totality in northern Spain.
+
 If you have issues, (and you aren't running with the test flag set) you should be able to
 reboot your camera, and it will pick up where it left off.  Exposure events are tied to
 particular times, not a sequence that needs to start at a specific time.  This is useful if
