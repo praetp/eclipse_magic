@@ -11,7 +11,7 @@ Sun is only ~10–12° up at totality — and totality is short. 86 seconds is n
 - Open WNW horizon is a hard site requirement.
 - Extinction costs 1–2 stops; standard exposure tables will underexpose you.
 - Marine layer is the main risk and thickens at dusk — have a fallback site.
-- C4 at 21:20:28 should land just before sunset — **confirm sunset time at the site**. If the sun sets first, set `c4` to sunset instead.
+- Sunset is **21:30**, C4 is 21:20 — the full post-partial run is shootable, no need to clamp `c4`. But the sun is at 0.9° by then, so the last frames are through the thickest air you will ever shoot.
 
 ## 2. Monday 10 Aug — configure and bench-test
 - [ ] **Set the camera clock against GPS, to the second.** Camera zone = CEST = the zone your contact times are in. Highest-consequence step in this document.
@@ -25,7 +25,7 @@ Sun is only ~10–12° up at totality — and totality is short. 86 seconds is n
 ## 3. Tuesday 11 Aug — rehearsal at 20:25
 Same clock time = same sun altitude, air mass and haze.
 - [ ] Full setup: tripod, SkyGuider, counterweight, 600D, 400 mm, filter.
-- [ ] Filter on, f/8, ISO 100 — bracket to find the real `PartialShutterSpeed`. Start ~1/250 (ND 5.0) or ~1/1000 (ND 3.8 film); brands vary by 2 stops. Add 1–2 stops for the low sun.
+- [ ] ✅ `PartialShutterSpeed` **done — 1/100**, from the 09:30 measurement (pixel 215 at 1/200, sun 21.7°) corrected by ~1 stop for the extra airmass at 10.3°. Confirm it at 20:25 if the sky is clear: the disk centre should read near 215 again, and **must not clip**.
 - [ ] Practise filter off/on **without moving the camera**, under 30 s. A slip-on cell beats a screw-on.
 - [ ] Framing: field is **3.2° × 2.1°**; disk 0.53°, corona ~1.6°. The short axis is the constraint.
 - [ ] Lens on the dovetail **by its tripod collar**; balance RA with the counterweight.

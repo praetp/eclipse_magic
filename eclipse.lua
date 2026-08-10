@@ -183,9 +183,15 @@ PartialISO = 100
 -- The stock 1/2000 did exactly that: its fifth bracket is 1/8000.  This is the only
 -- out-of-range value in the script; everything else stays within 1/4000..30s.
 --
--- 1/500 below is a legal placeholder, not a measurement.  Brackets run
--- 1/125 .. 1/2000, all reachable.  Replace with the measured value.
-PartialShutterSpeed = (1/500)
+-- Measured 2026-08-10 09:30 CEST: centre-of-disk pixel 215 at 1/200, sun at ~21.7deg.
+-- At totality the sun is at ~10.3deg, airmass 2.7 -> 5.4, about 1 stop more
+-- extinction, so 1/200 becomes 1/100.  Brackets run 1/25 .. 1/400, all reachable.
+--
+-- One value has to serve C1 (sun 20.3deg) through C4 (sun 0.9deg), which is a 9 stop
+-- span, so no single exposure covers it.  Anchored here the brackets track the sun
+-- down to about 5deg (roughly 21:00); after that even the +2 frame underexposes and
+-- the last 20 minutes need lifting in post.
+PartialShutterSpeed = (1/100)
 PartialMarginTime = 15			-- Number of seconds after C1 or C3 and before C2 or C4 to start exposures
 PartialExposureCount = 55		-- Number of partial phase exposures before and after totality
 								-- C1->C2 is 55 min, so 55 is one event per minute (60s pre, 56s post).
